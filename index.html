@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitCD Creator 98</title>
+<link rel="stylesheet" href="https://unpkg.com/98.css@0.1.20/dist/98.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="desktop">
+
+  <!-- 3D canvas behind everything -->
+  <canvas id="scene"></canvas>
+
+  <!-- Main burner window -->
+  <div class="window app-window" id="burner-window">
+    <div class="title-bar">
+      <div class="title-bar-text">💿 GitCD Creator 98 — Repository Burning Wizard</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Maximize" disabled></button>
+        <button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="menu-strip">
+      <span>File</span><span>Edit</span><span>Recorder</span><span>Extras</span><span>Help</span>
+    </div>
+    <div class="window-body">
+
+      <!-- Step 1: repo input -->
+      <div id="step-input">
+        <fieldset>
+          <legend>Source</legend>
+          <div class="field-row">
+            <label for="repo-input">GitHub repository:</label>
+            <input type="text" id="repo-input" placeholder="owner/repo" value="torvalds/linux" spellcheck="false">
+            <button id="fetch-btn">Read Disc...</button>
+          </div>
+          <p class="hint">Tip: try <a href="#" class="example">github/copilot-cli</a>, <a href="#" class="example">torvalds/linux</a>, <a href="#" class="example">tomzorz/PugetSound</a></p>
+        </fieldset>
+        <fieldset>
+          <legend>Recorder</legend>
+          <div class="field-row">
+            <label for="device-sel">Device:</label>
+            <select id="device-sel"><option>OCTOCAT CD-R 9800 (E:)</option><option disabled>SoundBlaster AWE64 (no disc)</option></select>
+            <label for="speed-sel">Speed:</label>
+            <select id="speed-sel"><option>1x (150 KB/s)</option><option selected>4x (600 KB/s)</option><option>8x (1200 KB/s)</option><option>52x (RISKY)</option></select>
+          </div>
+          <div class="field-row">
+            <input type="checkbox" id="cb-finalize" checked>
+            <label for="cb-finalize">Finalize disc (no further commits can be pushed)</label>
+          </div>
+          <div class="field-row">
+            <input type="checkbox" id="cb-burnproof" checked>
+            <label for="cb-burnproof">BURN-Proof™</label>
+          </div>
+          <div class="field-row">
+            <input type="checkbox" id="cb-simulate">
+            <label for="cb-simulate">Simulate only</label>
+          </div>
+        </fieldset>
+        <div id="repo-info" class="repo-info hidden"></div>
+        <section class="field-row btn-row">
+          <button id="burn-btn" class="default" disabled>🔥 Burn CD</button>
+        </section>
+      </div>
+
+      <!-- Step 2: burning -->
+      <div id="step-burn" class="hidden">
+        <fieldset>
+          <legend>Writing disc — do not bump the computer!!</legend>
+          <div class="burn-status-row">
+            <span id="burn-status">Initializing laser...</span>
+            <span id="burn-pct">0%</span>
+          </div>
+          <div class="progress-indicator segmented">
+            <span class="progress-indicator-bar" id="progress-blocks" style="width: 0%"></span>
+          </div>
+          <div class="gauges">
+            <div class="gauge">
+              <span>Read buffer</span>
+              <div class="vgauge sunken-panel"><div id="buffer-fill"></div></div>
+              <span id="buffer-pct">100%</span>
+            </div>
+            <div class="burn-log-wrap">
+              <div class="burn-log sunken-panel" id="burn-log"></div>
+            </div>
+          </div>
+          <div class="stats-row">
+            <span id="stat-written">Written: 0 KB</span>
+            <span id="stat-files">Files: 0 / 0</span>
+            <span id="stat-eta">Remaining: --:--</span>
+          </div>
+        </fieldset>
+        <section class="field-row btn-row">
+          <button id="cancel-btn">Cancel</button>
+        </section>
+      </div>
+
+      <!-- Step 3: done -->
+      <div id="step-done" class="hidden">
+        <fieldset>
+          <legend>Burn complete ✔</legend>
+          <p id="done-summary" class="done-summary"></p>
+          <section class="field-row btn-row wrap">
+            <button id="jewel-btn" class="default">📀 Open Jewel Case Designer</button>
+            <button id="case-btn">💠 View in jewel case</button>
+            <button id="share-btn">🔗 Copy permalink</button>
+            <button id="stl-btn">⬇ Disc .STL (3D print)</button>
+            <button id="again-btn">Burn another</button>
+          </section>
+          <p class="hint">Drag the disc behind this window to spin it. Scroll to zoom.</p>
+          <p class="hint credit">Jewel case model: <a href="https://sketchfab.com/3d-models/cd-jewel-case-f6c8386e76e54918b551ebdd276479dd" target="_blank" rel="noopener">"CD + Jewel Case"</a> by <a href="https://sketchfab.com/bloobloo" target="_blank" rel="noopener">blue man group</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a></p>
+        </fieldset>
+      </div>
+
+    </div>
+    <div class="status-bar">
+      <p class="status-bar-field" id="statusbar-text">Ready.</p>
+      <p class="status-bar-field" id="statusbar-right">Y2K compliant ✓</p>
+    </div>
+  </div>
+
+  <!-- Jewel case designer window -->
+  <div class="window app-window hidden" id="jewel-window">
+    <div class="title-bar">
+      <div class="title-bar-text">🖨️ Jewel Case Designer</div>
+      <div class="title-bar-controls">
+        <button aria-label="Close" id="jewel-close"></button>
+      </div>
+    </div>
+    <div class="window-body">
+      <menu role="tablist" id="jewel-tabs">
+        <li role="tab" aria-selected="true" data-tab="front"><a href="#front">Front cover</a></li>
+        <li role="tab" data-tab="back"><a href="#back">Back inlay</a></li>
+        <li role="tab" data-tab="label"><a href="#label">Disc label</a></li>
+      </menu>
+      <div class="jewel-preview-wrap sunken-panel">
+        <canvas id="jewel-canvas"></canvas>
+      </div>
+      <section class="field-row btn-row">
+        <button id="jewel-dl-btn" class="default">⬇ Download this part (300 DPI PNG)</button>
+        <button id="jewel-dl-all-btn">⬇ Download all three</button>
+      </section>
+      <p class="hint">Front: 120×120&nbsp;mm · Back inlay: 150×118&nbsp;mm (with spines) · Label: 120&nbsp;mm disc. Print at 100% scale.</p>
+    </div>
+  </div>
+
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
