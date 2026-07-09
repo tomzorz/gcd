@@ -10,6 +10,11 @@ body { background: #008080; }
 .app-window fieldset { min-width: 0; }
 #burner-window { top: 40px; left: 40px; }
 #jewel-window { top: 60px; right: 40px; width: 640px; }
+#about-window { top: 120px; left: calc(50% - 210px); width: 420px; z-index: 10; }
+.about-body { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 8px; }
+.about-icon { font-size: 40px; line-height: 1; }
+.about-title { font-size: 14px; margin: 0 0 4px; }
+.about-body p { margin: 0 0 4px; }
 .title-bar { cursor: move; }
 
 .menu-strip {

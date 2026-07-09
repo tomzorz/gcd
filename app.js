@@ -538,6 +538,14 @@ $('jewel-btn').addEventListener('click', () => {
   renderJewel(currentTab);
 });
 $('jewel-close').addEventListener('click', () => $('jewel-window').classList.add('hidden'));
+
+/* ============================== about window ============================== */
+$('menu-help').addEventListener('click', () => $('about-window').classList.remove('hidden'));
+$('about-close').addEventListener('click', () => $('about-window').classList.add('hidden'));
+$('about-ok-btn').addEventListener('click', () => $('about-window').classList.add('hidden'));
+$('about-github-btn').addEventListener('click', () => open('https://github.com/tomzorz', '_blank', 'noopener'));
+$('about-site-btn').addEventListener('click', () => open('https://tomzorz.me', '_blank', 'noopener'));
+
 document.querySelectorAll('#jewel-tabs [role=tab]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault();
   document.querySelectorAll('#jewel-tabs [role=tab]').forEach(x => x.removeAttribute('aria-selected'));

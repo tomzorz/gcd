@@ -32,7 +32,7 @@
       </div>
     </div>
     <div class="menu-strip">
-      <span>File</span><span>Edit</span><span>Recorder</span><span>Extras</span><span>Help</span>
+      <span>File</span><span>Edit</span><span>Recorder</span><span>Extras</span><span id="menu-help">Help</span>
     </div>
     <div class="window-body">
 
@@ -127,6 +127,33 @@
     <div class="status-bar">
       <p class="status-bar-field" id="statusbar-text">Ready.</p>
       <p class="status-bar-field" id="statusbar-right">Y2K compliant ✓</p>
+    </div>
+  </div>
+
+  <!-- About window -->
+  <div class="window app-window hidden" id="about-window">
+    <div class="title-bar">
+      <div class="title-bar-text">ℹ️ About GitCD Creator 98</div>
+      <div class="title-bar-controls">
+        <button aria-label="Close" id="about-close"></button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="about-body">
+        <div class="about-icon">💿</div>
+        <div>
+          <p class="about-title"><b>GitCD Creator 98</b></p>
+          <p>Repository Burning Wizard, version 0.98</p>
+          <p class="hint">Burns any GitHub repository onto a genuine virtual CD-R.<br>
+          No data is uploaded anywhere — everything happens in your browser.</p>
+          <p class="hint">Made by Tamás Deme. This product is licensed to: You.</p>
+        </div>
+      </div>
+      <section class="field-row btn-row">
+        <button id="about-github-btn">🐙 GitHub — @tomzorz</button>
+        <button id="about-site-btn">🌐 tomzorz.me</button>
+        <button id="about-ok-btn" class="default">OK</button>
+      </section>
     </div>
   </div>
 
