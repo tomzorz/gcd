@@ -546,6 +546,11 @@ $('about-ok-btn').addEventListener('click', () => $('about-window').classList.ad
 $('about-github-btn').addEventListener('click', () => open('https://github.com/tomzorz', '_blank', 'noopener'));
 $('about-site-btn').addEventListener('click', () => open('https://tomzorz.me', '_blank', 'noopener'));
 
+/* ============================== tip of the day window ============================== */
+$('menu-tip').addEventListener('click', () => $('tip-window').classList.remove('hidden'));
+$('tip-close').addEventListener('click', () => $('tip-window').classList.add('hidden'));
+$('tip-ok-btn').addEventListener('click', () => $('tip-window').classList.add('hidden'));
+
 document.querySelectorAll('#jewel-tabs [role=tab]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault();
   document.querySelectorAll('#jewel-tabs [role=tab]').forEach(x => x.removeAttribute('aria-selected'));

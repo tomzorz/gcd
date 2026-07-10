@@ -23,6 +23,8 @@ body { background: #008080; }
 }
 .menu-strip span { cursor: default; padding: 0 2px; }
 .menu-strip span:hover { background: navy; color: #fff; }
+.menu-strip span.menu-disabled { color: #808080; text-shadow: 1px 1px 0 #fff; cursor: default; }
+.menu-strip span.menu-disabled:hover { background: transparent; color: #808080; }
 
 .hint { color: #444; margin: 6px 0 0; }
 #repo-input { flex: 1; min-width: 160px; }
